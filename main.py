@@ -163,7 +163,32 @@ def pick_best(candidates):
     return valid[0]
 
 
-def main():
+def verify_candidates(candidates):
+    """Print every candidate with its gate verdict and score, for review.
+
+    Running `python3 main.py --verify` shows the whole shortlist at a
+    glance — which lines pass the 1-140 character gate, how long each
+    one is, and which score each carries — so the winning line can be
+    checked against its rivals before the entry is submitted.
+    """
+    print(f"{'chars':>5}  {'score':>5}  gate   candidate")
+    for c in candidates:
+        text = c["text"]
+        verdict = "pass" if is_valid(text) else "FAIL"
+        print(f"{len(text):5d}  {c['score']:5.1f}  {verdict:<6} {text}")
+    chosen = pick_best(candidates)
+    print(f"\nwinner ({len(chosen['text'])} characters, "
+          f"score {chosen['score']}/10):")
+    print(chosen["text"])
+    return 0
+
+
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv == ["--verify"]:
+        return verify_candidates(CANDIDATES)
+
     chosen = pick_best(CANDIDATES)
     text = chosen["text"]
 
